@@ -1,0 +1,126 @@
+{
+  "profile": {
+    "name": "Alex",
+    "age": 26,
+    "gender": "male",
+    "heightCm": 176,
+    "weightKg": 74,
+    "goal": "muscle_gain",
+    "activityLevel": "moderate",
+    "dietaryPref": "balanced"
+  },
+  "workoutSessions": [
+    {
+      "id": "s1",
+      "date": "2026-12-11",
+      "exercise": "Barbell Squat",
+      "reps": 32,
+      "sets": 4,
+      "performanceScore": 86,
+      "romScore": 88,
+      "symmetryScore": 85,
+      "tempoScore": 84,
+      "calories": 240
+    },
+    {
+      "id": "s2",
+      "date": "2026-12-13",
+      "exercise": "Push-Ups",
+      "reps": 45,
+      "sets": 3,
+      "performanceScore": 91,
+      "romScore": 90,
+      "symmetryScore": 93,
+      "tempoScore": 89,
+      "calories": 165
+    },
+    {
+      "id": "s3",
+      "date": "2026-12-15",
+      "exercise": "Bicep Curls",
+      "reps": 36,
+      "sets": 3,
+      "performanceScore": 89,
+      "romScore": 92,
+      "symmetryScore": 86,
+      "tempoScore": 90,
+      "calories": 130
+    }
+  ],
+  "loggedMeals": [
+    {
+      "id": "m1",
+      "name": "Oats, Whey & Berries",
+      "mealType": "Breakfast",
+      "calories": 440,
+      "protein": 34,
+      "carbs": 52,
+      "fat": 9
+    },
+    {
+      "id": "m2",
+      "name": "Grilled Chicken & Quinoa Bowl",
+      "mealType": "Lunch",
+      "calories": 610,
+      "protein": 48,
+      "carbs": 58,
+      "carbs_note": "",
+      "fat": 18
+    }
+  ],
+  "groceryChecked": {},
+  "joinedChallenges": [
+    "c1"
+  ],
+  "habitInputs": {
+    "sleepHours": 7.2,
+    "stressLevel": 3,
+    "sorenessLevel": 4,
+    "streakDays": 6,
+    "preferredTime": "Evening (6:30 PM)"
+  },
+  "buddyMessages": [
+    {
+      "id": "b1",
+      "sender": "ai",
+      "text": "Hey Alex! Your 6-day streak is looking strong. How is your energy feeling ahead of today's session?",
+      "sentiment": "Encouraging",
+      "timestamp": "10:30 AM"
+    },
+    {
+      "id": "u1797486380306",
+      "sender": "user",
+      "text": "I'm feeling exhausted after work today",
+      "sentiment": "Fatigued",
+      "timestamp": "11:16 AM"
+    },
+    {
+      "id": "a1797486380630",
+      "sender": "ai",
+      "text": "I hear you, Alex\u2014fatigue is your nervous system asking for smart pacing. Let's switch today to a 20-minute Zone 2 walk + mobility flow instead of skipping completely. Consistency beats intensity!",
+      "sentiment": "Fatigued",
+      "timestamp": "11:16 AM"
+    }
+  ],
+  "iotDevices": {
+    "cableMachine": {
+      "resistanceKg": 25,
+      "autoAdjust": true,
+      "status": "Connected",
+      "setsDone": 2,
+      "restSec": 60
+    },
+    "treadmill": {
+      "speedKmh": 8.5,
+      "inclinePct": 2,
+      "status": "Standby",
+      "heartRate": 128
+    },
+    "smartDumbbells": {
+      "weightKg": 14,
+      "batteryPct": 92,
+      "status": "Connected",
+      "repRate": 18
+    }
+  }
+}

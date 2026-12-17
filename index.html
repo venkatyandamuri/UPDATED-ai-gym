@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNLOX AI Gym &amp; Fitness Assistant</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8'
+            },
+            volt: {
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-blue-600 selection:text-white">
+  <div id="app-shell" class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Mobile Header -->
+    <header class="lg:hidden flex items-center justify-between px-4 py-3 border-b border-slate-800/80 bg-slate-900/90 backdrop-blur sticky top-0 z-30">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-emerald-400 flex items-center justify-center font-bold text-slate-950 text-sm shadow-lg shadow-blue-500/20">%</div>
+        <div>
+          <span class="font-bold tracking-tight text-sm block leading-none">UNLOX AI</span>
+          <span class="text-[11px] text-slate-400">Fitness Ecosystem</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="mobile-theme-btn" class="p-2 rounded-lg border border-slate-800 hover:bg-slate-800 text-slate-300" title="Toggle Theme"></button>
+        <button id="mobile-menu-btn" class="p-2 rounded-lg border border-slate-800 hover:bg-slate-800 text-slate-200" aria-label="Toggle Menu"></button>
+      </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="hidden lg:flex lg:w-72 lg:flex-col lg:fixed lg:inset-y-0 border-r border-slate-800/80 bg-slate-900/95 backdrop-blur z-40">
+      <div class="p-5 border-b border-slate-800/80 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 via-blue-600 to-emerald-400 flex items-center justify-center font-black text-white text-lg shadow-lg shadow-blue-500/25">
+            %
+          </div>
+          <div>
+            <div class="font-bold tracking-tight text-base leading-tight">UNLOX</div>
+            <div class="text-xs text-slate-400">AI Gym &amp; Fitness</div>
+          </div>
+        </div>
+        <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Live</span>
+      </div>
+
+      <nav id="sidebar-nav" class="flex-1 overflow-y-auto px-3 py-4 space-y-1">
+        <!-- Populated dynamically by js/app.js -->
+      </nav>
+
+      <div class="p-4 border-t border-slate-800/80 space-y-3">
+        <div id="sidebar-user-card" class="p-3 rounded-xl bg-slate-800/60 border border-slate-700/60 flex items-center justify-between">
+          <!-- Populated dynamically -->
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="open-settings-btn" class="flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+            <span>Settings &amp; AI Keys</span>
+          </button>
+          <button id="theme-toggle-btn" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition" title="Toggle Dark/Light Theme">
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Drawer Overlay -->
+    <div id="mobile-drawer-overlay" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-30 lg:hidden"></div>
+
+    <!-- Main Content -->
+    <div class="flex-1 lg:pl-72 flex flex-col min-h-screen">
+      <!-- Top Bar -->
+      <div class="hidden lg:flex items-center justify-between px-8 py-4 border-b border-slate-800/80 bg-slate-950/80 backdrop-blur sticky top-0 z-20">
+        <div>
+          <h1 id="page-title" class="text-xl font-bold tracking-tight">Overview Dashboard</h1>
+          <p id="page-subtitle" class="text-xs text-slate-400">Unified AI personal trainer, dietician, IoT telemetry &amp; behavioral insights</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div id="topbar-score-pill" class="px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800 flex items-center gap-2 text-xs">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="text-slate-400">Performance Score:</span>
+            <span id="topbar-perf-score" class="font-bold text-emerald-400">89</span>
+          </div>
+          <button id="topbar-buddy-btn" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-sm shadow-blue-600/30">
+            <span>Ask Gym Buddy</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Module Container -->
+      <main id="main-content" class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
+        <!-- Rendered by active module -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Settings & Architecture Modal -->
+  <div id="settings-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="p-5 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-bold">Settings, AI Keys &amp; System Architecture</h2>
+          <p class="text-xs text-slate-400">Configure optional live LLM API keys or manage local fitness data</p>
+        </div>
+        <button id="close-settings-btn" class="p-2 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white">&times;</button>
+      </div>
+      <div class="p-5 space-y-6">
+        <section class="space-y-3">
+          <h3 class="text-sm font-semibold text-blue-400 uppercase tracking-wider">Optional Live LLM Integration</h3>
+          <p class="text-xs text-slate-400">By default, the AI Dietician and Virtual Gym Buddy use the built-in local NLP &amp; sentiment engine (zero cost, works offline). Optionally add an API key below (stored only in your browser).</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Provider</label>
+              <select id="llm-provider-select" class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-sm">
+                <option value="gemini">Google Gemini (gemini-2.0-flash)</option>
+                <option value="openai">OpenAI (gpt-4o-mini)</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs text-slate-400 mb-1">API Key (optional)</label>
+              <input id="llm-api-key-input" type="password" placeholder="Leave blank for built-in local AI" class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-sm" />
+            </div>
+          </div>
+          <div class="flex justify-end">
+            <button id="save-llm-btn" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold">Save AI Configuration</button>
+          </div>
+        </section>
+
+        <section class="space-y-3 pt-4 border-t border-slate-800">
+          <h3 class="text-sm font-semibold text-emerald-400 uppercase tracking-wider">UNLOX 7-Module Stack Mapping</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <div class="p-2.5 rounded-lg bg-slate-800/70 border border-slate-700/60"><span class="font-semibold text-white">Frontend:</span> Modular ES6 Web App + Tailwind UI</div>
+            <div class="p-2.5 rounded-lg bg-slate-800/70 border border-slate-700/60"><span class="font-semibold text-white">Backend:</span> Python 3.12 REST API (server.py)</div>
+            <div class="p-2.5 rounded-lg bg-slate-800/70 border border-slate-700/60"><span class="font-semibold text-white">CV / Pose:</span> Browser Kinematics + WebRTC Camera</div>
+            <div class="p-2.5 rounded-lg bg-slate-800/70 border border-slate-700/60"><span class="font-semibold text-white">IoT / MQTT:</span> Smart Equipment &amp; Auto-Resistance</div>
+            <div class="p-2.5 rounded-lg bg-slate-800/70 border border-slate-700/60"><span class="font-semibold text-white">Behavioral AI:</span> Skip-Risk Predictor &amp; Nudges</div>
+            <div class="p-2.5 rounded-lg bg-slate-800/70 border border-slate-700/60"><span class="font-semibold text-white">Storage:</span> Local JSON Persistence + Browser Sync</div>
+          </div>
+        </section>
+
+        <section class="space-y-3 pt-4 border-t border-slate-800">
+          <h3 class="text-sm font-semibold text-amber-400 uppercase tracking-wider">Data Management</h3>
+          <div class="flex flex-wrap gap-3">
+            <button id="export-data-btn" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium">Export State JSON</button>
+            <button id="reset-data-btn" class="px-4 py-2 rounded-lg bg-rose-600/20 hover:bg-rose-600/30 border border-rose-500/40 text-rose-300 text-xs font-medium">Reset Demo Data</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 space-y-2 pointer-events-none"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
